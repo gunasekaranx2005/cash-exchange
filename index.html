@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      width: 300px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button><a href="register.html">submit</a></button>
+      <div id="errorMessage" class="error"></div>
+    </form>
+  </div>
+  <script>
+    // Valid user credentials (in a real app, this would come from a server/database)
+    const validUsers = [
+      { username: "admin", password: "admin123" },
+      { username: "user1", password: "password1" }
+    ];
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault(); // Prevent form submission
+
+      // Get input values
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorElement = document.getElementById('errorMessage');
+
+      // Check credentials
+      const user = validUsers.find(u => u.username === username && u.password === password);
+
+      if (user) {
+
+        if (username == 'admin') {
+          // Successful login - redirect to dashboard
+          window.location.href = "admin.html";
+        } else {
+          // Successful login - redirect to dashboard
+          window.location.href = "project.html";
+        }
+
+        // In a real app, you might store a token in localStorage/sessionStorage
+        localStorage.setItem('isAuthenticated', 'true');
+      } else {
+        // Show error message
+        errorElement.textContent = "Invalid username or password";
+      }
+    });
+  </script>
+</body>
+
+</html>
